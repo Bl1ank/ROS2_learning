@@ -1,34 +1,30 @@
 <?xml version="1.0"?>
-<robot name="fishbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-<!-- sensor part -->
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/base.urdf.xacro"/>
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/laser.urdf.xacro"/>
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/camera.urdf.xacro"/>
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/imu.urdf.xacro"/>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fishbot">
 
-<!-- actuator part -->
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/wheel.urdf.xacro"/>
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/caster.urdf.xacro"/>
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/base/base.urdf.xacro" />
 
-<!-- plugin part -->
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_control_plugin.xacro"/>
-<xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_sensor_plugin.xacro"/>
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensors/imu.urdf.xacro" />
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensors/laser.urdf.xacro" />
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensors/camera.urdf.xacro" />
 
-<xacro:base_xacro radius="0.1" length="0.12"/>
-<xacro:imu_xacro xyz="0.0 0.0 0.02"/>
-<xacro:camera_xacro xyz="0.10 0.0 0.075"/>
-<xacro:laser_xacro xyz="0.0 0.0 0.10"/>
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/base/wheel.urdf.xacro" />
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/base/caster.urdf.xacro" />
 
-<!-- sensor simulation -->
-<xacro:imu_sensor link_name="imu_link" topic="/imu" update_rate="1"/>
-<xacro:gazebo_laser_sensor link_name="laser_link" gz_topic="/scan" update_rate="10"/>
-
-<xacro:wheel_xacro wheel_name="left_wheel" xyz="0.0 0.10 -0.06"/>
-<xacro:wheel_xacro wheel_name="right_wheel" xyz="0.0 -0.10 -0.06"/>
-<xacro:caster_xacro caster_name="left_caster" xyz="0.08 0.0 -0.076"/>
-<xacro:caster_xacro caster_name="right_caster" xyz="-0.08 0.0 -0.076"/>
-
-<xacro:gazebo_control_plugin/>
-<!-- Sensors system 已在 world.sdf 中加载，这里不要再重复加载 -->
-<xacro:gz_imu_system/>
+    <xacro:base_xacro length="0.12" radius="0.1" />
+    <!-- 传感器 -->
+    <xacro:imu_xacro xyz="0 0 0.02" />
+    <xacro:laser_xacro xyz="0 0 0.10" />
+    <xacro:camera_xacro xyz="0.10 0 0.075" />
+    <!-- 执行器主动轮+从动轮 -->
+    <xacro:wheel_xacro wheel_name="left" xyz="0 0.10 -0.06" />
+    <xacro:wheel_xacro wheel_name="right" xyz="0 -0.10 -0.06" />
+    <xacro:caster_xacro caster_name="front" xyz="0.08 0.0 -0.076" />
+    <xacro:caster_xacro caster_name="back" xyz="-0.08 0.0 -0.076" />
+    <!-- Gazebo 插件 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/gazebo/gazebo_control_plugin.xacro" />
+    <!--<xacro:gazebo_control_plugin />-->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/gazebo/fishbot_ros2_control.xacro" />
+    <xacro:fishbot_ros2_control />
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/gazebo/gazebo_sensors.xacro" />
+    <xacro:gazebo_sensor_plugin />
 </robot>
