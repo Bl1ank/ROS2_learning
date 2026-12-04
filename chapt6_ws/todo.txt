@@ -1,6 +1,3 @@
-1. 剩余world/room/model.sdf没更新版本;且没有被world include
-2. 力控尚未添加
-3. 建图漂移问题
 attention:
 1. 键盘控制节点记得添加ros2参数时间戳
-2. 力控和差速保留一种驱动方式
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -p use_sim_time:=true
