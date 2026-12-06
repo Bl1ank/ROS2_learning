@@ -8,6 +8,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 def generate_launch_description():
     # 获取与拼接默认路径
     fishbot_navigation2_dir = get_package_share_directory('fishbot_navigation2')
+    fishbot_description_dir = get_package_share_directory('fishbot_description')
     nav2_bringup_dir = get_package_share_directory('nav2_bringup')
     rviz_config_dir = os.path.join(nav2_bringup_dir, 'rviz', 'nav2_default_view.rviz')
     
@@ -30,6 +31,10 @@ def generate_launch_description():
 
         launch.actions.IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
+                os.path.join(fishbot_description_dir, 'launch', 'gazebo_sim.launch.py')),
+        ),
+        launch.actions.IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
                 [nav2_bringup_dir, '/launch', '/bringup_launch.py']),
             # 使用 Launch 参数替换原有参数
             launch_arguments={
@@ -37,6 +42,7 @@ def generate_launch_description():
                 'use_sim_time': use_sim_time,
                 'params_file': nav2_param_path}.items(),
         ),
+        # 启动Rviz2
         launch_ros.actions.Node(
             package='rviz2',
             executable='rviz2',
@@ -44,4 +50,11 @@ def generate_launch_description():
             arguments=['-d', rviz_config_dir],
             parameters=[{'use_sim_time': use_sim_time}],
             output='screen'),
+        # 启动初始化机器人位姿节点
+        launch_ros.actions.Node(
+            package='fishbot_application',
+            executable='init_robot_pose',
+            name='init_robot_pose',
+            output='screen',
+        )
     ])

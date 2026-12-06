@@ -1,0 +1,5 @@
+wait to settle:
+
+attention:
+1. 先启动fishbot_navigation2的launch[包含初始化Gazebo和Rviz2,启动navigation2导航]
+   再根据需求启用fishbot_application和autopatrol_robot包

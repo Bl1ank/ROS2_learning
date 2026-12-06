@@ -19,3 +19,6 @@
 
 ## chapt6
 * learning **Modeling** and **Simulation**
+
+## chapt7
+* learning **Navigate**
